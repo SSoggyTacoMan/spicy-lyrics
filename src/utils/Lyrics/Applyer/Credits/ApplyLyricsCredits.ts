@@ -22,11 +22,13 @@ export function MarkLastLineSide(container: HTMLElement, opposite: boolean, rtl:
 }
 
 export function ApplyLyricsCredits(data: LyricsData, LyricsContainer: HTMLElement): void {
-  if (!data?.SongWriters || !LyricsContainer) return;
+  if (!LyricsContainer || !Array.isArray(data?.SongWriters)) return;
+  const writers = data.SongWriters.filter((name) => typeof name === "string" && name.trim());
+  if (!writers.length) return;
 
   const CreditsElement = document.createElement("div");
   CreditsElement.classList.add("Credits");
-  CreditsRow(CreditsElement, "Written by", data.SongWriters.join(", "));
+  CreditsRow(CreditsElement, "Written by", writers.join(", "));
   LyricsContainer.appendChild(CreditsElement);
 }
 
